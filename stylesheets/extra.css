@@ -1,0 +1,311 @@
+/* ==============================
+   1. 全局字体设置
+   ============================== */
+
+:root {
+  --md-font-size: 16px;
+  --md-code-font-size: 14px;
+}
+
+/* ==============================
+   2. Markdown 标题样式
+   ============================== */
+
+.md-typeset h1,
+.md-typeset h2,
+.md-typeset h3,
+.md-typeset h4,
+.md-typeset h5,
+.md-typeset h6 {
+  font-weight: 700;
+}
+
+/* 一级标题 (#) */
+.md-typeset h1 {
+  font-size: 1.5rem;
+  font-weight: 800;
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+}
+
+/* 二级标题 (##) */
+.md-typeset h2 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-top: 1.8rem;
+  margin-bottom: 0.8rem;
+}
+
+/* 三级标题 (###) */
+.md-typeset h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-top: 1.5rem;
+  margin-bottom: 0.6rem;
+}
+
+/* 四级标题 (####) */
+.md-typeset h4 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-top: 1.2rem;
+  margin-bottom: 0.5rem;
+}
+
+/* ==============================
+   3. 顶部导航栏样式
+   ============================== */
+
+/* 左上角 Logo 放大 */
+.md-header__button.md-logo img {
+  height: 66px !important;
+  width: auto !important;
+}
+
+/* 左上角站点名称 */
+.md-header__title .md-header__ellipsis {
+  color: white !important;
+  font-size: 30px;
+  font-weight: 500;
+}
+
+/* ==============================
+   4. 左侧导航栏样式
+   ============================== */
+
+/* 左侧导航栏字体放大并加粗 */
+.md-sidebar--primary .md-nav__link {
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.md-sidebar--primary .md-nav__item {
+  font-size: 24px;
+}
+
+/* ==============================
+   5. 右侧文章目录样式
+   ============================== */
+
+.md-sidebar--secondary .md-nav__link {
+  font-size: 16px;
+  font-weight: 400;
+}
+
+/* ==============================
+   6. 个人照片和姓名白色卡片
+   ============================== */
+
+@media screen and (min-width: 76.25em) {
+
+  /* 左侧导航栏纵向排列 */
+  .md-sidebar--primary .md-nav--primary {
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* 个人照片区域 */
+  .md-sidebar--primary .md-nav--primary::after {
+    content: "";
+    display: block;
+    order: 1;
+
+    /* 照片卡片尺寸 */
+    width: 220px;
+    max-width: 100%;
+    aspect-ratio: 3 / 4;
+    box-sizing: border-box;
+
+    /* 与导航栏的间距 */
+    margin: 25px auto 0;
+    padding: 8px;
+
+    /* 个人照片路径 */
+    background-image: url("../images/Qin.jpg");
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-origin: content-box;
+
+    /* 白色背景及边框 */
+    background-color: rgba(255, 255, 255, 0.70);
+    border: 1px solid #d5d9df;
+    border-bottom: none;
+    border-radius: 8px 8px 0 0;
+  }
+
+  /* 照片下方姓名区域 */
+  .md-sidebar--primary .md-nav--primary::before {
+    content: "秦少青";
+    display: block;
+    order: 2;
+
+    /* 与照片区域宽度保持一致 */
+    width: 220px;
+    max-width: 100%;
+    box-sizing: border-box;
+
+    /* 与照片无缝连接 */
+    margin: 0 auto;
+    padding: 5px 0 15px;
+
+    /* 白色背景及边框 */
+    background-color: rgba(255, 255, 255, 0.70);
+    border: 1px solid #d5d9df;
+    border-top: none;
+    border-radius: 0 0 8px 8px;
+
+    /* 姓名字体 */
+    text-align: center;
+    font-size: 24px;
+    font-weight: 700;
+    color: #222222;
+    letter-spacing: 4px;
+  }
+}
+
+/* ==============================
+   7. 移动端适配
+   ============================== */
+
+/* 移动端隐藏照片和姓名 */
+@media screen and (max-width: 76.234375em) {
+
+  .md-sidebar--primary .md-nav--primary::after,
+  .md-sidebar--primary .md-nav--primary::before {
+    display: none;
+  }
+}
+
+/* ==============================
+   8. 网页背景图片
+   ============================== */
+
+.md-main {
+  background-image: url("../images/background.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+/* 正文区域白色背景 */
+.md-content {
+  background-color: #ffffff;
+  border-radius: 8px;
+  padding: 15px 25px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* 左侧边栏整体保持透明 */
+.md-sidebar--primary .md-sidebar__inner,
+.md-sidebar--primary .md-nav--primary {
+  background-color: transparent;
+}
+
+/* 左侧导航栏独立白色背景 */
+.md-sidebar--primary .md-nav--primary > .md-nav__list {
+  background-color: rgba(255, 255, 255, 0.80);
+  border-radius: 6px;
+  padding: 12px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+/* 右侧目录白色背景 */
+.md-sidebar--secondary .md-sidebar__inner {
+  background-color: rgba(255, 255, 255, 0.80);
+  border-radius: 6px;
+  padding: 12px;
+}
+
+/* 页面上下间距 */
+.md-main__inner {
+  margin-top: 20px;
+  margin-bottom: 25px;
+}
+
+/* ==============================
+   9. 导航栏与正文背景顶部对齐
+   ============================== */
+
+@media screen and (min-width: 76.25em) {
+
+  /* 统一顶部对齐方式 */
+  .md-main__inner {
+    align-items: flex-start;
+  }
+
+  /* 消除左右导航栏顶部间距 */
+  .md-sidebar--primary,
+  .md-sidebar--secondary {
+    padding-top: 0 !important;
+  }
+
+  /* 消除导航栏滚动容器顶部间距 */
+  .md-sidebar__scrollwrap {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+  }
+
+  /* 消除左侧菜单顶部间距 */
+  .md-nav--primary > .md-nav__list {
+    margin-top: 0 !important;
+  }
+
+  /* 消除正文顶部间距 */
+  .md-content {
+    margin-top: 0 !important;
+  }
+
+  /* 隐藏左侧重复的站点标题 */
+  .md-nav--primary > .md-nav__title {
+    display: none;
+  }
+}
+
+/* ==============================
+   10. 顶部导航栏背景
+   ============================== */
+
+.md-header,
+.md-tabs {
+  background-color: #004098 !important;
+}
+
+/* 顶部导航栏尺寸及背景 */
+.md-header {
+  background-color: #004098 !important;
+}
+
+.md-header__inner {
+  max-width: 1600px !important;
+  min-height: 76px;
+  margin: 0 auto;
+}
+
+/* Logo 尺寸 */
+.md-header__button.md-logo img {
+  height: 66px !important;
+  width: auto !important;
+}
+/* ==============================
+   11. 消除正文顶部多余空白
+   ============================== */
+
+/* 正文容器顶部间距 */
+.md-content__inner {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+
+/* 页面首个标题顶部间距 */
+.md-typeset > h1:first-child,
+.md-typeset > h2:first-child,
+.md-typeset > h3:first-child {
+  margin-top: 0 !important;
+}
+
+/* 正文白色卡片内边距 */
+.md-content {
+  padding-top: 15px !important;
+}
